@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доработка сайта — TREKKI.store</title>
+  <meta name="description" content="Версия Trekki Store для согласования: исходный дизайн, заказ и связь в одном квизе, готовое сообщение Виктору.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#14110f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TREKKI.store">
+  <meta property="og:title" content="TREKKI.store — доработка сайта">
+  <meta property="og:description" content="Сохранили дизайн TREKKI и упростили путь от выбора формы до сообщения Виктору. Посмотрите, что изменилось, и проверьте сайт.">
+  <meta property="og:url" content="https://anelime.github.io/Trekki-store-v2/review/">
+  <meta property="og:image" content="https://anelime.github.io/Trekki-store-v2/review/site-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://anelime.github.io/Trekki-store-v2/review/">
+  <link rel="icon" href="../assets/trekki-emblem-dark.png">
+  <link rel="preload" href="../fonts/exotwo/exo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/exotwo/exo2bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:"Exo 2";src:url("../fonts/exotwo/exo2.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"Exo 2";src:url("../fonts/exotwo/exo2bold.woff2") format("woff2");font-weight:700;font-display:swap}
+    :root{--ink:#14110f;--ink-2:#241f1b;--paper:#f7f5f1;--paper-2:#efece5;--muted:#5c554d;--accent:#ea5a06;--line:rgba(20,17,15,.14)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Exo 2",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+    .wrap{width:min(1240px,100%);padding-inline:28px;margin-inline:auto}
+    .skip{position:fixed;top:12px;left:12px;z-index:10;padding:10px 18px;background:var(--paper);transform:translateY(-160%)}
+    .skip:focus{transform:none}
+    header{border-bottom:1px solid var(--line)}
+    .nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand img{width:40px;height:40px}
+    .wordmark{display:flex;flex-direction:column;line-height:1}
+    .wordmark strong{font-size:26px;letter-spacing:-.03em}
+    .wordmark span{font-size:15px}
+    .original{font-size:16px;color:var(--muted);text-decoration:underline;text-underline-offset:5px}
+    .hero{padding-block:70px 72px}
+    .eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent);flex:none}
+    .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:end;margin-top:24px}
+    h1,h2,h3,p{margin:0}
+    h1,h2{font-weight:700;text-transform:uppercase;line-height:1.04}
+    h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.015em}
+    .intro p{font-size:21px;color:var(--muted);max-width:45ch}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:16px;text-align:center;transition:background .2s,color .2s,border-color .2s}
+    .btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .btn:hover{background:var(--accent);border-color:var(--accent);color:white}
+    .preview{display:block;margin-top:42px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper-2)}
+    .preview img{display:block;width:100%;height:auto}
+    .caption{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:14px}
+    .changes{padding-block:72px 88px;border-top:1px solid var(--line)}
+    .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:88px}
+    h2{font-size:clamp(32px,4vw,48px)}
+    .section-note{margin-top:22px;color:var(--muted);max-width:31ch}
+    .change{padding-block:25px;border-top:1px solid var(--line)}
+    .change:first-child{padding-top:0;border-top:0}
+    .change:last-child{padding-bottom:0}
+    h3{font-size:23px;line-height:1.3;font-weight:700}
+    .change p{color:var(--muted);margin-top:10px}
+    .check{background:var(--ink);color:var(--paper);padding-block:72px}
+    .check .eyebrow{color:#c8c0b6;margin-bottom:20px}
+    .check ol{margin:0;padding-left:28px;display:grid;gap:22px}
+    .check li{padding-left:10px}
+    .check li::marker{color:var(--accent);font-weight:700}
+    .check strong{display:block;font-size:21px;margin-bottom:5px}
+    .check p{color:#c8c0b6}
+    .check .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);margin-top:30px}
+    .check .btn:hover{background:var(--accent);color:white;border-color:var(--accent)}
+    .note{padding-block:48px;border-bottom:1px solid var(--line)}
+    .note h2{font-size:26px;text-transform:none;margin-bottom:12px}
+    .note p{max-width:78ch;color:var(--muted);font-size:16px}
+    footer{padding-block:28px}
+    .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
+    .footer-row a{text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:900px){.hero{padding-block:48px}.intro{grid-template-columns:1fr;gap:24px}.intro p{max-width:55ch}.split{grid-template-columns:1fr;gap:36px}.changes{padding-block:48px}.section-note{max-width:55ch}.check{padding-block:48px}}
+    @media(max-width:560px){body{font-size:17px}.wrap{padding-inline:20px}.nav{min-height:80px;gap:16px}.brand img{width:34px;height:34px}.wordmark strong{font-size:23px}.original{font-size:14px;max-width:125px;text-align:right}.hero{padding-top:38px}.eyebrow{font-size:12px;letter-spacing:.08em}h1{font-size:44px}.intro p{font-size:18px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%;padding-inline:18px}.preview{margin-top:30px}.caption{font-size:14px;gap:5px}h3{font-size:21px}.split{gap:30px}.check strong{font-size:19px}.note{padding-block:34px}.note h2{font-size:23px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../?v=client-review-20261201" aria-label="Открыть Trekki Store">
+        <img src="../assets/icons/trekki-emblem-dark-96.webp" width="40" height="40" alt="">
+        <span class="wordmark"><strong>TREKKI</strong><span>store</span></span>
+      </a>
+      <a class="original" href="https://trekki.store/" target="_blank" rel="noopener">Действующий сайт</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <p class="eyebrow">Версия для согласования</p>
+      <div class="intro">
+        <h1 id="page-title">Доработка<br>сайта TREKKI</h1>
+        <div>
+          <p>Сохранили дизайн TREKKI и упростили путь от выбора формы до сообщения Виктору.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="../?v=client-review-20261201">Открыть сайт</a>
+            <a class="btn" href="../?v=client-review-20261201#smart-brief">Проверить квиз</a>
+          </div>
+        </div>
+      </div>
+      <a class="preview" href="../?v=client-review-20261201" aria-label="Открыть доработанный сайт Trekki Store">
+        <img src="site-preview.jpg" width="1728" height="906" alt="Первый экран доработанного сайта: исходное оформление TREKKI с фотографией Эльбруса">
+      </a>
+      <div class="caption"><span>Исходное оформление сохранено</span><span>Обновление от 1 декабря 2026</span></div>
+    </section>
+
+    <section class="changes" aria-labelledby="changes-title">
+      <div class="wrap split">
+        <div><h2 id="changes-title">Что<br>изменилось</h2><p class="section-note">Доработки помогают собрать вводные и перейти к разговору о заказе.</p></div>
+        <div>
+          <article class="change"><h3>Заказ и связь — в одном квизе</h3><p>Пять шагов: задача, изделие, детали, проверка и связь. Сообщение и мессенджеры находятся в последнем шаге, переходить к форме внизу страницы не нужно.</p></article>
+          <article class="change"><h3>Кнопки остаются на месте</h3><p>«Дальше» и «Назад» закреплены внутри квиза. При смене шага страница не прокручивается, навигацию не приходится искать заново.</p></article>
+          <article class="change"><h3>Выбор уже в сообщении</h3><p>Изделие, тираж, дата и пожелания собираются в текст для Виктора. Его можно поправить перед переходом в чат. Выбранные параметры сохраняются при переходах между страницами.</p></article>
+          <article class="change"><h3>Несколько способов связаться</h3><p>Telegram и WhatsApp открывают чат с подготовленным текстом, MAX — выбор получателя. Также доступны копирование сообщения, звонок и SMS.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="check" aria-labelledby="check-title">
+      <div class="wrap split">
+        <div><p class="eyebrow">Можно проверить на сайте</p><h2 id="check-title">Пройдите путь<br>к заказу</h2><a class="btn" href="../?v=client-review-20261201#smart-brief">Открыть квиз</a></div>
+        <ol>
+          <li><strong>Выберите основу заказа</strong><p>Укажите задачу, изделие и примерный тираж. Необязательные детали можно пропустить.</p></li>
+          <li><strong>Проверьте собранный текст</strong><p>В шаге «Связь» измените сообщение, если нужно что-то добавить.</p></li>
+          <li><strong>Выберите удобный мессенджер</strong><p>Сайт подготовит текст. Сообщение отправляется уже в самом чате.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="note wrap" aria-labelledby="pending-title">
+      <h2 id="pending-title">Нужно уточнить ссылки на аккаунты</h2>
+      <p>Для добавления ВКонтакте нужна рабочая ссылка на страницу. Для прямого перехода в MAX — ссылка на аккаунт Виктора; сейчас в MAX открывается выбор чата.</p>
+    </section>
+  </main>
+  <footer class="wrap"><div class="footer-row"><span>TREKKI.store · версия для согласования</span><a href="../?v=client-review-20261201">Перейти к доработанному сайту</a></div></footer>
+</body>
+</html>
