@@ -1,3 +1,4 @@
+@layer trekki-base {
 :root{
   --ink:#14110f;
   --ink-2:#241f1b;
@@ -486,4 +487,6 @@ footer{background:#0c0a09;color:var(--muted-on-dark);padding:54px 0 30px;font-si
   .matrix-table th:first-child{width:170px;min-width:170px}
   .matrix-table tr:last-child th,.matrix-table tr:last-child td{border-bottom:none}
   .fabric-body{padding:20px}
+}
+
 }

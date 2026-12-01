@@ -1,3 +1,4 @@
+@layer trekki-base {
 :root{
     --main-font:"Exo 2";
     --ink:#14110f;
@@ -460,3 +461,5 @@
     [data-reveal]{opacity:1!important;transform:none!important}
     html{scroll-behavior:auto}
   }
+
+}
