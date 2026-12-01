@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, nextTick, ref, onMounted, onBeforeUnmount } from "vue";
+import OrderMessage from "./OrderMessage.vue";
 import { fields, order, labels, selectionRows, setField, resetOrder, quantityChoices, type OrderField } from "../state/order";
 import { track } from "../utils/analytics";
 import { asset } from "../utils/asset";
 const step = ref(0);
 const heading = ref<HTMLHeadingElement | null>(null);
-const stages = ["Задача", "Изделие и тираж", "Детали", "Ваш заказ"];
+const stages = ["Задача", "Изделие", "Детали", "Заказ", "Связь"];
 const started = ref(false);
 const quantityDraft = ref<string | null>(null);
 const groups: Record<string, string[]> = {
@@ -38,14 +39,21 @@ const quantityError = computed(() => {
   return "";
 });
 const go = async (target: number) => {
+  const position = { top: window.scrollY, left: window.scrollX };
   if (!started.value) { track("builder_start"); started.value = true; }
   if (quantityError.value && target > 1) target = 1;
   step.value = target;
   track("builder_step", { step: stages[target] });
-  if (target === 3) track("builder_ready", { hasOrder: filled.value > 0 });
-  await nextTick(); heading.value?.focus({ preventScroll: true });
+  if (target === 4) track("builder_ready", { hasOrder: filled.value > 0 });
+  await nextTick();
+  heading.value?.focus({ preventScroll: true });
+  // Keep the viewport steady when the next panel has a different height.
+  window.scrollTo({ ...position, behavior: "instant" });
 };
 const reset = () => { resetOrder(); quantityDraft.value = null; step.value = 0; started.value = false; };
+const openContact = () => { void go(4); };
+onMounted(() => window.addEventListener("trekki:quiz-contact", openContact));
+onBeforeUnmount(() => window.removeEventListener("trekki:quiz-contact", openContact));
 </script>
 <template>
   <section class="section builder-section" id="smart-brief" aria-labelledby="builder-title">
@@ -60,8 +68,8 @@ const reset = () => { resetOrder(); quantityDraft.value = null; step.value = 0; 
             <button v-for="(stage, index) in stages" :key="stage" type="button" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined" @click="go(index)"><span>{{ index + 1 }}</span>{{ stage }}</button>
           </nav>
           <div class="builder-panel">
-            <p class="builder-step-label">Шаг {{ step + 1 }} из 4</p>
-            <h3 ref="heading" tabindex="-1">{{ ['Где будете носить форму?', 'Что и сколько шьём?', 'Добавим детали?', 'Можно переходить к разговору'][step] }}</h3>
+            <p class="builder-step-label">Шаг {{ step + 1 }} из {{ stages.length }}</p>
+            <h3 ref="heading" tabindex="-1">{{ ['Где будете носить форму?', 'Что и сколько шьём?', 'Добавим детали?', 'Проверим ваш заказ', 'Отправьте заказ Виктору'][step] }}</h3>
             <template v-if="step === 0">
               <p class="builder-description">От этого зависит ткань, крой и способ нанесения.</p>
               <div class="choice-grid scenario-choices" role="group" aria-label="Для какой задачи нужна форма">
@@ -83,17 +91,16 @@ const reset = () => { resetOrder(); quantityDraft.value = null; step.value = 0; 
               <p class="builder-description">Этот шаг можно пропустить. Материал и макет поможем выбрать.</p>
               <div v-for="field in (['fabric', 'print', 'sizes'] as const)" :key="field" class="detail-choice"><p class="field-title">{{ { fabric: 'Что важно в ткани', print: 'Дизайн', sizes: 'Размеры' }[field] }}</p><div class="quantity-choices" role="group" :aria-label="labels[field]"><button v-for="value in groups[field]" :key="value" type="button" :class="['choice compact', { selected: order[field] === value }]" :aria-pressed="order[field] === value" @click="choose(field, value)">{{ value }}</button></div></div>
             </template>
-            <template v-else>
+            <template v-else-if="step === 3">
               <p class="builder-description">Проверьте выбор. В мессенджере сможете дополнить сообщение и прислать логотип или референс.</p>
               <dl v-if="selectionRows.length" class="final-order"><div v-for="row in selectionRows" :key="row.label"><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div></dl>
               <p v-else class="empty-order">Можно написать Виктору без готового заказа — начнём с вашей идеи.</p>
-              <a class="btn btn-accent" href="#contact">Выбрать мессенджер</a>
             </template>
+            <OrderMessage v-show="step === 4" embedded @edit="go(3)" />
             <div class="builder-navigation">
               <button v-if="step > 0" class="builder-back" type="button" @click="go(step - 1)">Назад</button>
-              <a v-else class="builder-back" href="#contact">Сразу написать Виктору</a>
-              <button v-if="step < 3" class="btn btn-accent" type="button" :disabled="step === 1 && !!quantityError" @click="go(step + 1)">{{ step === 2 ? 'Посмотреть заказ' : 'Дальше' }}</button>
-              <button v-else class="builder-back" type="button" @click="go(0)">Изменить выбор</button>
+              <button v-else class="builder-back" type="button" @click="go(4)">Сразу написать Виктору</button>
+              <button v-if="step < 4" class="btn btn-accent" type="button" :disabled="step === 1 && !!quantityError" @click="go(step + 1)">{{ step === 3 ? 'Выбрать мессенджер' : step === 2 ? 'Посмотреть заказ' : 'Дальше' }}</button>
             </div>
           </div>
         </div>

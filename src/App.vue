@@ -20,6 +20,13 @@ const contactVisible = ref(false);
 let contactObserver: IntersectionObserver | undefined;
 const onContactClick = (event: MouseEvent) => {
   const link = (event.target as Element)?.closest?.('a[href="#contact"]');
+  const builderBounds = document.getElementById("smart-brief")?.getBoundingClientRect();
+  const builderInView = builderBounds && Math.min(builderBounds.bottom, window.innerHeight) - Math.max(builderBounds.top, 80) > 120;
+  if (link && page.value.id === "home" && builderInView) {
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent("trekki:quiz-contact"));
+    return;
+  }
   if (link && ["longsleeves", "hooded-longsleeves", "tshirts", "buffs"].includes(page.value.id) && page.value.contact.product) setField("product", page.value.contact.product);
 };
 const parts = computed(() => page.value.content.split("<!--ORDER_BUILDER-->"));
@@ -39,7 +46,11 @@ onMounted(async () => {
   document.addEventListener("click", onContactClick);
   const contact = document.getElementById("contact");
   if (contact) {
-    contactObserver = new IntersectionObserver(entries => { contactVisible.value = entries[0].isIntersecting; }, { threshold: 0.1 });
+    contactObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target.id === "contact") contactVisible.value = entry.isIntersecting;
+      }
+    }, { threshold: 0.1 });
     contactObserver.observe(contact);
   }
 });
