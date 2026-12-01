@@ -5,7 +5,7 @@ import { orderText, selectionRows, resetOrder } from "../state/order";
 import { contacts, messageLink } from "../utils/contacts";
 import { track } from "../utils/analytics";
 const props = withDefaults(defineProps<{ config?: ContactConfig; embedded?: boolean }>(), { config: () => ({}), embedded: false });
-const emit = defineEmits<{ edit: [] }>();
+const emit = defineEmits<{ edit: []; copied: [] }>();
 const status = ref("");
 const copyFallback = ref(false);
 const copyArea = ref<HTMLTextAreaElement | null>(null);
@@ -30,11 +30,13 @@ const copy = async () => {
     await navigator.clipboard.writeText(text.value);
     status.value = "Текст скопирован. Вставьте его в чат и отправьте Виктору.";
     track("order_copy"); copyFallback.value = false;
+    emit("copied");
   } catch {
     copyFallback.value = true; status.value = "Скопируйте текст из поля ниже и вставьте в чат.";
     requestAnimationFrame(() => { copyArea.value?.focus({ preventScroll: true }); copyArea.value?.select(); });
   }
 };
+defineExpose({ copy });
 const channels = [
   { id: "telegram" as const, label: "Telegram", hint: "Открыть чат Виктора", icon: "paper-plane" },
   { id: "whatsapp" as const, label: "WhatsApp", hint: "На рабочий номер", icon: "chat" },

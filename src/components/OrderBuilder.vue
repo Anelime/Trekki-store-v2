@@ -4,8 +4,12 @@ import OrderMessage from "./OrderMessage.vue";
 import { fields, order, labels, selectionRows, setField, resetOrder, quantityChoices, type OrderField } from "../state/order";
 import { track } from "../utils/analytics";
 import { asset } from "../utils/asset";
+import "../styles/quiz.css";
 const step = ref(0);
 const heading = ref<HTMLHeadingElement | null>(null);
+const contentPane = ref<HTMLDivElement | null>(null);
+const messageControls = ref<InstanceType<typeof OrderMessage> | null>(null);
+const copyNotice = ref("");
 const stages = ["Задача", "Изделие", "Детали", "Заказ", "Связь"];
 const started = ref(false);
 const quantityDraft = ref<string | null>(null);
@@ -39,16 +43,19 @@ const quantityError = computed(() => {
   return "";
 });
 const go = async (target: number) => {
-  const position = { top: window.scrollY, left: window.scrollX };
   if (!started.value) { track("builder_start"); started.value = true; }
   if (quantityError.value && target > 1) target = 1;
   step.value = target;
+  copyNotice.value = "";
   track("builder_step", { step: stages[target] });
   if (target === 4) track("builder_ready", { hasOrder: filled.value > 0 });
   await nextTick();
+  if (contentPane.value) contentPane.value.scrollTop = 0;
   heading.value?.focus({ preventScroll: true });
-  // Keep the viewport steady when the next panel has a different height.
-  window.scrollTo({ ...position, behavior: "instant" });
+};
+const advance = async () => {
+  if (step.value === 4) await messageControls.value?.copy();
+  else await go(step.value + 1);
 };
 const reset = () => { resetOrder(); quantityDraft.value = null; step.value = 0; started.value = false; };
 const openContact = () => { void go(4); };
@@ -56,20 +63,23 @@ onMounted(() => window.addEventListener("trekki:quiz-contact", openContact));
 onBeforeUnmount(() => window.removeEventListener("trekki:quiz-contact", openContact));
 </script>
 <template>
-  <section class="section builder-section" id="smart-brief" aria-labelledby="builder-title">
+  <section class="section builder-section" aria-labelledby="builder-title">
     <div class="wrap">
       <div class="builder-heading">
         <div><span class="eyebrow">Начнём с вашей задачи</span><h2 class="section-title display" id="builder-title">Ваша команда.<br><span>Ваша форма.</span></h2></div>
         <p>Соберите основу заказа. Всё, в чём пока не уверены, обсудим в переписке.</p>
       </div>
-      <div class="order-builder">
+      <div class="order-builder" id="smart-brief">
         <div class="builder-main">
           <nav class="builder-tabs" aria-label="Этапы конструктора">
             <button v-for="(stage, index) in stages" :key="stage" type="button" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined" @click="go(index)"><span>{{ index + 1 }}</span>{{ stage }}</button>
           </nav>
           <div class="builder-panel">
+            <div class="builder-panel-heading">
             <p class="builder-step-label">Шаг {{ step + 1 }} из {{ stages.length }}</p>
             <h3 ref="heading" tabindex="-1">{{ ['Где будете носить форму?', 'Что и сколько шьём?', 'Добавим детали?', 'Проверим ваш заказ', 'Отправьте заказ Виктору'][step] }}</h3>
+            </div>
+            <div ref="contentPane" class="builder-content" role="region" aria-label="Параметры заказа" tabindex="0">
             <template v-if="step === 0">
               <p class="builder-description">От этого зависит ткань, крой и способ нанесения.</p>
               <div class="choice-grid scenario-choices" role="group" aria-label="Для какой задачи нужна форма">
@@ -96,11 +106,15 @@ onBeforeUnmount(() => window.removeEventListener("trekki:quiz-contact", openCont
               <dl v-if="selectionRows.length" class="final-order"><div v-for="row in selectionRows" :key="row.label"><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div></dl>
               <p v-else class="empty-order">Можно написать Виктору без готового заказа — начнём с вашей идеи.</p>
             </template>
-            <OrderMessage v-show="step === 4" embedded @edit="go(3)" />
-            <div class="builder-navigation">
+            <OrderMessage ref="messageControls" v-show="step === 4" embedded @edit="go(3)" @copied="copyNotice = 'Текст скопирован'" />
+            </div>
+            <div class="builder-footer">
+              <p class="builder-feedback" role="status" aria-live="polite">{{ copyNotice }}</p>
+              <div class="builder-navigation">
               <button v-if="step > 0" class="builder-back" type="button" @click="go(step - 1)">Назад</button>
-              <button v-else class="builder-back" type="button" @click="go(4)">Сразу написать Виктору</button>
-              <button v-if="step < 4" class="btn btn-accent" type="button" :disabled="step === 1 && !!quantityError" @click="go(step + 1)">{{ step === 3 ? 'Выбрать мессенджер' : step === 2 ? 'Посмотреть заказ' : 'Дальше' }}</button>
+              <button v-else class="builder-back" type="button" @click="go(4)">Сразу к связи</button>
+              <button class="btn btn-accent" type="button" :disabled="step === 1 && !!quantityError" @click="advance">{{ step === 4 ? 'Скопировать' : step === 3 ? 'К связи' : step === 2 ? 'Проверить заказ' : 'Дальше' }}</button>
+              </div>
             </div>
           </div>
         </div>
