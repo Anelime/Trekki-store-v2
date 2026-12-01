@@ -1,0 +1,47 @@
+/* Only the new order controls; the site's original home/pages styles own its design. */
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+[hidden]{display:none!important}
+.order-builder .btn-accent{background:var(--accent);color:var(--white);border:1px solid var(--accent)}
+.order-builder .btn-accent:hover{background:#c74702;border-color:#c74702}
+.order-builder .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.message-card{--message-muted:var(--muted-on-dark);--message-line:var(--line-on-dark);--message-field:rgba(247,245,241,.04);background:var(--ink-2);color:var(--paper);border:1px solid var(--message-line);border-radius:var(--r,14px);padding:clamp(24px,3vw,38px)}
+.message-card-head{display:flex;gap:15px;align-items:center;justify-content:space-between}
+.message-label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--message-muted)}
+.quiet-button{font:inherit;font-size:13px;color:var(--message-muted);text-decoration:underline;cursor:pointer;border:0;background:none}
+.message-intro{font-size:19px;line-height:1.6;margin-top:22px}
+.order-preview{display:grid;gap:9px;margin:22px 0}
+.order-preview>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;font-size:15px;line-height:1.5;padding-bottom:9px;border-bottom:1px solid var(--message-line)}
+.order-preview dt{color:var(--message-muted)}
+.order-preview dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.edit-order{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.channel-label{font-size:16px;font-weight:600;margin-top:28px;margin-bottom:14px}
+.messenger-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.messenger{min-height:76px;background:var(--message-field);color:inherit;display:flex;align-items:center;gap:12px;border:1px solid var(--message-line);padding:15px 13px;border-radius:11px;text-align:left;transition:background .3s,border-color .3s;font:inherit;font-size:17px;cursor:pointer}
+.messenger:hover{border-color:var(--accent)}
+.messenger svg{width:24px;height:24px;flex:none}
+.messenger small{display:block;color:var(--message-muted);font-size:12px;line-height:1.4;margin-top:4px;font-weight:400}
+.messenger.telegram{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.messenger.telegram:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.messenger.telegram small{color:inherit}
+.message-hint{margin-top:18px;color:var(--message-muted);font-size:13px;line-height:1.6}
+.message-status{margin-top:15px;padding:13px 15px;background:var(--message-field);border-left:3px solid var(--accent);font-size:14px;line-height:1.6}
+.copy-fallback{margin-top:15px;width:100%;font:inherit;font-size:15px;padding:14px 16px;border:1px solid var(--message-line);background:var(--message-field);border-radius:11px;color:inherit}
+
+/* The fifth quiz step shares the same controls on the quiz's light panel. */
+.message-card-embedded{--message-muted:var(--muted);--message-line:var(--line);--message-field:var(--paper);padding:0;border:0;border-radius:0;background:transparent;color:var(--ink)}
+.message-card-embedded .message-card-head{margin-top:20px}
+.message-card-embedded .message-label{text-transform:none;letter-spacing:normal;font-size:15px}
+.message-draft-label{display:flex;flex-direction:column;gap:8px;margin:16px 0 12px;color:var(--message-muted);font-size:14px}
+.message-draft{width:100%;min-height:150px;resize:vertical;border:1px solid var(--message-line);border-radius:11px;padding:14px 16px;background:var(--message-field);color:var(--ink);font:inherit;font-size:15px;line-height:1.55}
+.message-card-embedded .edit-order{font:inherit;font-size:14px;padding:6px 0;cursor:pointer}
+.message-card-embedded .channel-label{margin-top:18px}
+.message-card-embedded .messenger.telegram{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.message-card-embedded .messenger.telegram:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.quiz-direct-contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px}
+.quiz-direct-contact a{text-decoration:underline;text-underline-offset:3px}
+.message-card-embedded .message-hint{margin-top:14px}
+.print-contact{margin-top:auto;align-self:flex-start}
+
+@media(max-width:600px){.order-preview>div{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14px}.message-card{padding:24px 18px}.message-card-embedded{padding:0}.message-label{font-size:12px}.message-card-embedded .message-label{font-size:14px}.message-draft{font-size:16px}.messenger{gap:9px;padding:13px 10px;font-size:16px;min-height:84px}.messenger svg{width:21px;height:21px}.messenger small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

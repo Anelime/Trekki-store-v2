@@ -50,14 +50,16 @@ watch(open, (value) => {
         <span class="wordmark"><strong>TREKKI</strong><span>store</span></span>
       </a>
       <nav class="nav-links" aria-label="Основная навигация">
-        <a href="#products">Изделия</a>
+        <a href="longsleeves.html">Лонгсливы</a>
+        <a href="hooded-longsleeves.html">С капюшоном</a>
+        <a href="tshirts.html">Футболки</a>
+        <a href="buffs.html">Бафы</a>
         <a href="fabrics.html">Ткани</a>
         <a href="printing.html">Принты</a>
-        <a href="#gallery">В деле</a>
         <a href="#smart-brief">Конструктор</a>
       </nav>
       <div class="nav-cta">
-        <a href="#contact" class="btn btn-primary">Обсудить заказ</a>
+        <a href="#contact" class="btn btn-primary">Получить расчёт и сроки</a>
       </div>
       <button
         ref="burger"

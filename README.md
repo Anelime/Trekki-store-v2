@@ -4,6 +4,8 @@
 
 Сайт: https://anelime.github.io/Trekki-store-v2/
 
+Дизайн сохраняется как на https://trekki.store/: исходные шрифты, первый экран с фотографией гор, меню, тёмные блоки, карточки и отступы. Общие стили находятся в `src/styles/home.css` и `src/styles/pages.css`. `order.css` оформляет только новые элементы заказа, `quiz.css` — квиз; они не должны менять оформление остальных блоков.
+
 ## Разработка
 
 ```sh
@@ -19,7 +21,7 @@ bun run build
 
 ## Публикация
 
-Push в `main` запускает GitHub Actions и публикует `dist` через GitHub Pages. Путь по умолчанию — `/Trekki-store-v2/`; для другого размещения задайте `VITE_BASE_PATH` и обновите canonical/OG URL в корневых HTML. Домен из разговора с заказчиком не указан; DNS исходного сайта не менялся.
+Push в `main` запускает GitHub Actions и публикует `dist` через GitHub Pages. Путь по умолчанию — `/Trekki-store-v2/`; для другого размещения задайте `VITE_BASE_PATH` и обновите canonical/OG URL в корневых HTML. Публичный исходный сайт — https://trekki.store/; его DNS и размещение не менялись.
 
 ## Аналитика
 
