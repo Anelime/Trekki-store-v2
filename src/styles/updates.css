@@ -1,0 +1,8 @@
+/* Local layout changes requested by Viktor; the original visual styles remain in pages.css. */
+.longsleeve-use-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.decision-grid--stacked{grid-template-columns:minmax(0,1fr);gap:26px}
+.decision-grid--stacked>.table-wrap{width:100%;min-width:0}
+.decision-grid--stacked>div:first-child{max-width:780px}
+.hooded-size-note{margin-top:16px;color:var(--muted);font-size:15px;line-height:1.6}
+@media(max-width:1000px){.longsleeve-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.longsleeve-use-grid{grid-template-columns:minmax(0,1fr)}}

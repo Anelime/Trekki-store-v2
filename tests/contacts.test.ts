@@ -18,11 +18,12 @@ describe("message handoff", () => {
     expect(url.searchParams.get("text")).toBe(message);
   });
 
-  test("MAX prepares content for chat selection without implying a direct recipient", () => {
-    const url = new URL(messageLink("max", message));
-    expect(url.origin).toBe("https://max.ru");
-    expect(url.pathname).toBe("/:share");
-    expect(url.searchParams.get("text")).toBe(message);
+  test("VK opens the exact conversation supplied by the owner without unsupported text parameters", () => {
+    const url = new URL(messageLink("vk", message));
+    expect(url.origin).toBe("https://vk.ru");
+    expect(url.pathname).toBe("/im/convo/32586");
+    expect(url.searchParams.get("entrypoint")).toBe("conversations_search");
+    expect(url.searchParams.has("text")).toBe(false);
   });
 
   test("SMS has the intended number and an intact message body", () => {
@@ -33,7 +34,7 @@ describe("message handoff", () => {
   });
 
   test("special characters stay inside the text parameter", () => {
-    for (const channel of ["telegram", "whatsapp", "max", "sms"] as Channel[]) {
+    for (const channel of ["telegram", "whatsapp", "sms"] as Channel[]) {
       const url = new URL(messageLink(channel, message));
       expect([...url.searchParams.keys()]).toEqual([channel === "sms" ? "body" : "text"]);
       expect(url.hash).toBe("");

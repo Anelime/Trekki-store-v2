@@ -3,7 +3,7 @@
       <div>
         <span class="eyebrow">Ткани без гадания</span>
         <h1>Выберите ткань под задачу</h1>
-        <p class="lead">Страница помогает быстро понять, что брать для трекинга, бега, активной формы, хлопкового мерча или тёплых бафов. Сначала — короткий маршрут выбора, ниже — карточки тканей, а подробности раскрываются прямо в каталоге.</p>
+        <p class="lead">Страница помогает быстро понять, что брать для треккинга, бега, активной формы, хлопкового мерча или тёплых баффов. Сначала — короткий маршрут выбора, ниже — карточки тканей, а подробности раскрываются прямо в каталоге.</p>
         <div class="hero-actions">
           <a class="btn" href="#selector">Подобрать ткань по сценарию</a>
           <a class="btn btn-outline" href="#short">Смотреть все ткани</a>
@@ -24,28 +24,27 @@
           <span class="kicker">Быстрые сценарии</span>
           <h2>Выберите ситуацию, а не название ткани</h2>
         </div>
-        <p>Если нет времени читать все описания, начните с готового сценария: жара, трекинг, хлопковый мерч или бафы. Карточка сразу покажет ткани, с которых стоит начать.</p>
+        <p>Если нет времени читать все описания, начните с готового сценария: бег в жару, треккинг, хлопковый мерч или баффы. Карточка сразу покажет ткани, с которых стоит начать.</p>
       </div>
 
       <div class="scenario-grid">
         <article class="scenario-card">
           <span class="scenario-num">01</span>
           <h3>Для жары</h3>
-          <p>Когда нужна лёгкая ткань, вентиляция и быстрое высыхание после нагрузки.</p>
+          <p>Когда нужна лёгкая ткань, вентиляция и быстрое высыхание после нагрузки и намокания.</p>
           <div class="scenario-picks">
             <a href="#fabric-coolmax">Coolmax</a>
             <a href="#fabric-elbrus">Эльбрус</a>
-            <a href="#fabric-false-mesh">Ложная сетка</a>
           </div>
           <a class="scenario-link" href="#short" data-filter-link="heat">Показать подборку</a>
         </article>
 
         <article class="scenario-card">
           <span class="scenario-num">02</span>
-          <h3>Для трекинга и старта</h3>
-          <p>Для забега, клубного выезда или маршрута, где форма должна работать и быть заметной на фото.</p>
+          <h3>Для спорта</h3>
+          <p>Для забега, тренировок, клубного выезда или горного треккинга, где форма должна работать и быть заметной на фото.</p>
           <div class="scenario-picks">
-            <a href="#fabric-coolmax">Coolmax</a>
+            <a href="#fabric-coolmax">Кулмакс</a>
             <a href="#fabric-nika">Ника</a>
             <a href="#fabric-prima">Прима</a>
           </div>
@@ -54,8 +53,8 @@
 
         <article class="scenario-card">
           <span class="scenario-num">03</span>
-          <h3>Для хлопкового мерча</h3>
-          <p>Когда вещь должны носить после события: мягкость, натуральная основа и чистый логотип важнее спортивной агрессии.</p>
+          <h3>Для мерча</h3>
+          <p>Когда вещь должны носить после события: мягкость, натуральная хлопковая основа и красивый логотип важнее спортивной агрессии.</p>
           <div class="scenario-picks">
             <a href="#fabric-interlock">Интерлок</a>
             <a href="#fabric-kulirka">Кулирка</a>
@@ -65,12 +64,13 @@
 
         <article class="scenario-card">
           <span class="scenario-num">04</span>
-          <h3>Для бафов</h3>
-          <p>Когда нужен аксессуар к форме: тонкий на старт или тёплый на прохладный маршрут.</p>
+          <h3>Для баффов</h3>
+          <p>Когда нужен аксессуар к форме или самостоятельное изделие: тонкий на забег и от солнца или тёплый на прохладный маршрут.</p>
           <div class="scenario-picks">
             <a href="#fabric-fleece">Флис</a>
+            <a href="#fabric-coolmax">Кулмакс</a>
+            <a href="#fabric-elbrus">Эльбрус</a>
             <a href="#fabric-nika">Ника</a>
-            <a href="#fabric-prima">Прима</a>
           </div>
           <a class="scenario-link" href="#short" data-filter-link="warm">Показать подборку</a>
         </article>
@@ -80,7 +80,7 @@
 
   <section class="section decision-section">
     <div class="wrap">
-      <div class="decision-grid">
+      <div class="decision-grid decision-grid--stacked" id="fabric-decision">
         <div>
           <span class="kicker">Быстрая матрица</span>
           <h2>Что выбрать в первую очередь</h2>
@@ -97,29 +97,34 @@
             </thead>
             <tbody>
               <tr>
-                <td data-label="Задача">Трекинг и горы</td>
-                <td data-label="Сначала смотреть">Coolmax, Эльбрус, Ника</td>
+                <td data-label="Задача">Треккинг и горы</td>
+                <td data-label="Сначала смотреть">Ника, Эльбрус</td>
                 <td data-label="Почему">Нужны лёгкость, влагоотведение, эластичность и комфорт под рюкзаком.</td>
               </tr>
               <tr>
                 <td data-label="Задача">Жара и высокий пульс</td>
-                <td data-label="Сначала смотреть">Coolmax, Эльбрус, Ложная сетка</td>
-                <td data-label="Почему">Влага уходит быстрее, ткань легче переносит интенсивную нагрузку.</td>
+                <td data-label="Сначала смотреть">Кулмакс, Эльбрус, Спайдер</td>
+                <td data-label="Почему">Влага уходит быстрее, ткань лёгкая и легче переносит интенсивную нагрузку.</td>
+              </tr>
+              <tr>
+                <td data-label="Задача">Снорклинг и солнце</td>
+                <td data-label="Сначала смотреть">Сетка АнтиУФ, Кулмакс, Ника</td>
+                <td data-label="Почему">Влага уходит быстрее, ткань с усиленой защитой от солнца за счёт плетения и специальной обработки.</td>
               </tr>
               <tr>
                 <td data-label="Задача">Старт или командное событие</td>
-                <td data-label="Сначала смотреть">Coolmax, Ника, Прима</td>
+                <td data-label="Сначала смотреть">Ника, Кулмакс, Эльбрус</td>
                 <td data-label="Почему">Легко собрать заметную форму для фото, события и регулярной носки.</td>
               </tr>
               <tr>
                 <td data-label="Задача">Хлопковый мерч после поездки</td>
-                <td data-label="Сначала смотреть">Интерлок, кулирка</td>
+                <td data-label="Сначала смотреть">Кулирка</td>
                 <td data-label="Почему">Комфортнее к телу, проще носить часто, хорошо подходят под логотипы и небольшой принт.</td>
               </tr>
               <tr>
-                <td data-label="Задача">Бафы</td>
-                <td data-label="Сначала смотреть">Флис, Ника, Прима</td>
-                <td data-label="Почему">Можно собрать тонкий аксессуар к форме или тёплый вариант для прохлады.</td>
+                <td data-label="Задача">Баффы</td>
+                <td data-label="Сначала смотреть">Флис, Кулмакс, Эльбрус, Ника</td>
+                <td data-label="Почему">Можно собрать тонкий и комфортный аксессуар к форме или тёплый вариант для холодной погоды.</td>
               </tr>
             </tbody>
           </table>
@@ -135,161 +140,128 @@
           <span class="kicker">Каталог тканей</span>
           <h2>Все варианты в коротких карточках</h2>
         </div>
-        <p>Фильтр убирает лишнее, карточки остаются ровной сеткой, а состав, плотность, печать и назначение открываются в широкой плашке под выбранной строкой.</p>
+        <p>Фильтр показывает рекомендации убирая лишнее, однако не является строгим руководством к выбору. При выборе фильтра карточки остаются ровной сеткой, а состав, плотность, печать и назначение открываются во всплывающем окне при выборе карточки.</p>
       </div>
       <div class="chips" id="fabFilter" aria-label="Фильтр тканей">
         <button class="chip active" data-f="all" type="button" aria-pressed="true">Все</button>
-        <button class="chip" data-f="sport" type="button" aria-pressed="false">Спортивные</button>
+        <button class="chip" data-f="heat" type="button" aria-pressed="false">Жара</button>
+        <button class="chip" data-f="sport" type="button" aria-pressed="false">Спорт</button>
+        <button class="chip" data-f="cotton" type="button" aria-pressed="false">Мерч</button>
+        <button class="chip" data-f="warm" type="button" aria-pressed="false">Баффы</button>
         <button class="chip" data-f="mesh" type="button" aria-pressed="false">Сетки</button>
-        <button class="chip" data-f="stretch" type="button" aria-pressed="false">Тянущиеся</button>
-        <button class="chip" data-f="cotton" type="button" aria-pressed="false">Хлопок / мерч</button>
-        <button class="chip" data-f="warm" type="button" aria-pressed="false">Бафы</button>
+        <button class="chip" data-f="stretch" type="button" aria-pressed="false">Тянется</button>
       </div>
 
-      <div class="fabric-grid" id="fabGrid">
-        <a class="fabric" data-cat="sport trekking merch sublimation" href="#fabric-nika">
-          <figure><img src="assets/fabrics/nika-premium.webp" alt="Белая ткань Ника премиум" width="800" height="600" decoding="async" loading="lazy"></figure>
-          <div class="fabric-body">
-            <span class="pill">Трекинг · мерч</span>
-            <h3>Ника премиум</h3>
-            <p class="benefit">Мягкая база для трекинга, футболок и мерча, когда нужен яркий принт и комфортная носка.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>трекинга, футболок и промо</strong></div>
-            <div class="fabric-tags"><span>135–140 г/м²</span><span>сублимация</span></div>
-            <span class="fabric-go">Смотреть описание</span>
-          </div>
-        </a>
+      <div class="fabric-grid" id="fabGrid"> <!-- heat sport cotton warm mesh stretch -->
 
-        <a class="fabric" data-cat="sport heat mesh stretch sublimation" href="#fabric-false-mesh">
-          <figure><img src="assets/fabrics/lozhnaya-setka.webp" alt="Фактура ткани ложная сетка" width="800" height="600" decoding="async" loading="lazy"></figure>
-          <div class="fabric-body">
-            <span class="pill">Активная форма</span>
-            <h3>Ложная сетка</h3>
-            <p class="benefit">Ячеистая ткань для активной формы: быстро отдаёт влагу и хорошо пропускает воздух.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>активных тренировок и командных игр</strong></div>
-            <div class="fabric-tags"><span>вентиляция</span><span>сублимация</span></div>
-            <span class="fabric-go">Смотреть описание</span>
-          </div>
-        </a>
-
-        <a class="fabric" data-cat="sport merch sublimation" href="#fabric-prima">
-          <figure><img src="assets/fabrics/prima-microfiber.webp" alt="Белая ткань Прима микрофибра" width="376" height="376" decoding="async" loading="lazy"></figure>
-          <div class="fabric-body">
-            <span class="pill">Мягкая база</span>
-            <h3>Прима микрофибра</h3>
-            <p class="benefit">Гладкая, мягкая и износостойкая ткань из тонких микроволокон для чистой печати.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>фанатского мерча, промо и футболок</strong></div>
-            <div class="fabric-tags"><span>135–140 г/м²</span><span>мягкость</span></div>
-            <span class="fabric-go">Смотреть описание</span>
-          </div>
-        </a>
-
-        <a class="fabric" data-cat="sport trekking heat stretch sublimation" href="#fabric-coolmax">
-          <figure><img src="assets/fabrics/coolmax.webp" alt="Белая ткань Coolmax" width="279" height="279" decoding="async" loading="lazy"></figure>
-          <div class="fabric-body">
-            <span class="pill">Бег · жара</span>
-            <h3>Coolmax</h3>
-            <p class="benefit">Если форма должна быстро выводить влагу наружу, хорошо тянуться и оставаться комфортной в жару.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>трекинга, бега, трейла и жаркой погоды</strong></div>
-            <div class="fabric-tags"><span>160 г/м²</span><span>лайкра</span><span>тянется</span></div>
-            <span class="fabric-go">Смотреть описание</span>
-          </div>
-        </a>
-
-        <a class="fabric" data-cat="sport stretch" href="#fabric-biflex">
-          <figure><img src="assets/fabrics/biflex.webp" alt="Эластичная белая ткань Бифлекс" width="361" height="361" decoding="async" loading="lazy"></figure>
-          <div class="fabric-body">
-            <span class="pill">Свобода движения</span>
-            <h3>Бифлекс</h3>
-            <p class="benefit">Эластичное полотно для посадки по телу, танцев, фитнеса и активного движения.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>фитнеса, танцев и облегающих элементов</strong></div>
-            <div class="fabric-tags"><span>очень тянется</span><span>держит форму</span></div>
-            <span class="fabric-go">Смотреть описание</span>
-          </div>
-        </a>
-
-        <a class="fabric" data-cat="sport heat mesh stretch" href="#fabric-elbrus">
+        <a class="fabric" data-cat="sport heat warm mesh stretch" href="#fabric-elbrus">
           <figure><img src="assets/fabrics/elbrus.jpg" alt="Ткань Эльбрус" width="720" height="1280" decoding="async" loading="lazy"></figure>
           <div class="fabric-body">
             <span class="pill">Лёгкая сетка</span>
             <h3>Эльбрус</h3>
             <p class="benefit">Лёгкая и дышащая ткань со сквозными ячейками, быстро сохнет и хорошо тянется.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>бега, тренировок и вентиляции</strong></div>
+            <div class="fabric-meta"><span>Лучше для</span><strong>бега, треккинга, тренировок и вентиляции</strong></div>
             <div class="fabric-tags"><span>140 г/м²</span><span>сквозная сетка</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
 
-        <a class="fabric" data-cat="sport mesh stretch" href="#fabric-jersey-mesh">
-          <figure><img src="assets/fabrics/jersey-setka.webp" alt="Фактура ткани джерси сетка" width="720" height="612" decoding="async" loading="lazy"></figure>
+        <a class="fabric" data-cat="sport heat warm mesh stretch" href="#fabric-spider">
+          <figure><img src="assets/fabrics/jersey-setka.webp" alt="Фактура ткани Паук Спайдер" width="720" height="612" decoding="async" loading="lazy"></figure>
           <div class="fabric-body">
-            <span class="pill">Сетка плотнее</span>
-            <h3>Джерси сетка</h3>
-            <p class="benefit">Похожа на Эльбрус по назначению, но отличается плотностью и размером ячейки.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>активной формы с более плотной фактурой</strong></div>
-            <div class="fabric-tags"><span>140–150 г/м²</span><span>эластичность</span></div>
+            <span class="pill">Ультра лёгкая сетка</span>
+            <h3>Спайдер</h3>
+            <p class="benefit">Похожа на Эльбрус по назначению, но с ещё меньшей плотностью и большей ячейкой.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>активной формы с более лёгкой фактурой</strong></div>
+            <div class="fabric-tags"><span>135 г/м²</span><span>сквозная сетка</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
 
-        <a class="fabric" data-cat="cotton merch stretch" href="#fabric-interlock">
-          <figure><img src="assets/fabrics/interlock-supreme.jpg" alt="Ткань Интерлок суприм" width="720" height="1280" decoding="async" loading="lazy"></figure>
+        <a class="fabric" data-cat="heat sport warm" href="#fabric-nika">
+          <figure><img src="assets/fabrics/nika-premium.webp" alt="Белая ткань Ника премиум" width="800" height="600" decoding="async" loading="lazy"></figure>
           <div class="fabric-body">
-            <span class="pill">Хлопок · мерч</span>
-            <h3>Интерлок суприм</h3>
-            <p class="benefit">Плотный, мягкий и эластичный трикотаж с натуральной основой для носибельного мерча.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>мерча, футболок и базовых изделий</strong></div>
-            <div class="fabric-tags"><span>хлопок + ПЭ</span><span>мягкость</span><span>мерч</span></div>
+            <span class="pill">Треккинг · мерч</span>
+            <h3>Ника</h3>
+            <p class="benefit">Мягкая база для треккинга, футболок и мерча, когда нужен яркий принт и комфортная носка.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>треккинга, футболок и промо</strong></div>
+            <div class="fabric-tags"><span>145 г/м²</span><span>износостойкость</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
 
-        <a class="fabric" data-cat="sport mesh stretch sublimation texture" href="#fabric-jacquard">
+        <a class="fabric" data-cat="heat sport cotton warm stretch" href="#fabric-coolmax">
+          <figure><img src="assets/fabrics/coolmax.webp" alt="Белая ткань Кулмакс Coolmax" width="279" height="279" decoding="async" loading="lazy"></figure>
+          <div class="fabric-body">
+            <span class="pill">Бег · жара · бафф</span>
+            <h3>Кулмакс</h3>
+            <p class="benefit">Если форма должна быстро выводить влагу наружу, хорошо тянуться и оставаться комфортной в жару.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>треккинга, бега, трейла, жары и влаги</strong></div>
+            <div class="fabric-tags"><span>160 г/м²</span><span>комфорт</span><span>тянется</span></div>
+            <span class="fabric-go">Смотреть описание</span>
+          </div>
+        </a>
+
+        <a class="fabric" data-cat="heat sport mesh" href="#fabric-jacquard">
           <figure><img src="assets/fabrics/jacquard-camo.jpg" alt="Ткань Жаккард Камо" width="720" height="1280" decoding="async" loading="lazy"></figure>
           <div class="fabric-body">
             <span class="pill">Фактурная форма</span>
-            <h3>Жаккард Камо</h3>
+            <h3>Жаккард</h3>
             <p class="benefit">Матовая жаккардовая сетка с камуфляжной фактурой для интенсивной спортивной формы.</p>
             <div class="fabric-meta"><span>Лучше для</span><strong>командной спортивной формы и экипировки с фактурой</strong></div>
-            <div class="fabric-tags"><span>3D-рисунок</span><span>сублимация</span></div>
+            <div class="fabric-tags"><span>140 г/м²</span><span>3D-рисунок</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
 
-        <a class="fabric" data-cat="sport mesh stretch sublimation texture" href="#fabric-baklava">
-          <figure><img src="assets/fabrics/baklava.jpg" alt="Фактура ткани Баклава" width="720" height="1280" decoding="async" loading="lazy"></figure>
+        <a class="fabric" data-cat="heat stretch" href="#fabric-antiuv">
+          <figure class="fabric-placeholder"><span>Сетка АнтиУФ</span></figure>
           <div class="fabric-body">
-            <span class="pill">Плотная форма</span>
-            <h3>Баклава</h3>
-            <p class="benefit">Плотное ячеистое полотно, которое отводит влагу и остаётся прочным в активной носке.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>баскетбола, футбола, хоккея и тренировок</strong></div>
-            <div class="fabric-tags"><span>CoolPass</span><span>плотная сетка</span></div>
+            <span class="pill">Защита от солнца</span>
+            <h3>Анти УФ</h3>
+            <p class="benefit">Эластичная ткань с защитой SPF для пошива стильной и безопасной одежды на солнце.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>лонгсливов для снорклинга и пляжных активностей</strong></div>
+            <div class="fabric-tags"><span>160 г/м²</span><span>UV защита</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
 
-        <a class="fabric" data-cat="warm sublimation" href="#fabric-fleece">
+        <a class="fabric" data-cat="cotton warm stretch" href="#fabric-interlock">
+          <figure><img src="assets/fabrics/interlock-supreme.jpg" alt="Ткань Интерлок суприм" width="720" height="1280" decoding="async" loading="lazy"></figure>
+          <div class="fabric-body">
+            <span class="pill">Красочность · мерч</span>
+            <h3>Интерлок</h3>
+            <p class="benefit">Плотный, мягкий и эластичный трикотаж для яркого мерча и лёгких спортивных нагрузок.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>мерча, футболок и базовых изделий</strong></div>
+            <div class="fabric-tags"><span>150 г/м²</span><span>мягкость</span><span>мерч</span></div>
+            <span class="fabric-go">Смотреть описание</span>
+          </div>
+        </a>
+
+        <a class="fabric" data-cat="warm" href="#fabric-fleece">
           <figure><img src="assets/fabrics/fleece.webp" alt="Белый флис" width="376" height="376" decoding="async" loading="lazy"></figure>
           <div class="fabric-body">
-            <span class="pill">Бафы · тепло</span>
+            <span class="pill">Баффы · тепло</span>
             <h3>Флис</h3>
-            <p class="benefit">Мягкий, лёгкий и тёплый материал для бафов: быстро сохнет и сохраняет комфорт в прохладу.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>тёплых бафов и прохладной погоды</strong></div>
-            <div class="fabric-tags"><span>тепло</span><span>быстро сохнет</span></div>
+            <p class="benefit">Мягкий, лёгкий и тёплый материал для баффов: быстро сохнет и сохраняет комфорт в прохладу.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>тёплых баффов и прохладной погоды</strong></div>
+            <div class="fabric-tags"><span>тепло</span><span>сублимация</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
 
-        <a class="fabric" data-cat="cotton merch" href="#fabric-kulirka">
-          <figure class="fabric-placeholder" aria-hidden="true"><span>Кулирка</span></figure>
+        <a class="fabric" data-cat="cotton stretch" href="#fabric-kulirka">
+          <figure class="fabric-placeholder"><span>Кулирка</span></figure>
           <div class="fabric-body">
-            <span class="pill">Хлопок · база</span>
+            <span class="pill">Хлопок · мерч</span>
             <h3>Кулирка</h3>
-            <p class="benefit">Тонкий хлопковый трикотаж для лёгких футболок, повседневного мерча и вещей после поездки.</p>
-            <div class="fabric-meta"><span>Лучше для</span><strong>футболок, летнего мерча и базовых изделий</strong></div>
-            <div class="fabric-tags"><span>хлопок</span><span>DTF</span><span>мерч</span></div>
+            <p class="benefit">Хлопковый трикотаж разной плотности для футболок, повседневного мерча и вещей после поездки.</p>
+            <div class="fabric-meta"><span>Лучше для</span><strong>футболок и летнего мерча</strong></div>
+            <div class="fabric-tags"><span>180 г/м²</span><span>240 г/м²</span><span>хлопок</span><span>ДТФ</span></div>
             <span class="fabric-go">Смотреть описание</span>
           </div>
         </a>
+
       </div>
     </div>
   </section>
@@ -301,112 +273,6 @@
         <p>Ниже — подробности по каждой ткани: состав, плотность, где лучше применять и какие свойства важны для заказа.</p>
       </div>
 
-      <article class="fabric-detail" id="fabric-nika">
-        <figure class="detail-photo"><img src="assets/fabrics/nika-premium.webp" alt="Фото ткани Ника премиум" width="800" height="600" decoding="async" loading="lazy"></figure>
-        <div class="detail-copy">
-          <h3>Ника премиум</h3>
-          <p>Полиэфирное трикотажное полотно с пористой несквозной структурой. Ткань средней растяжимости, мягкая, комфортная в носке и хорошо подходит для трекинга, футболок и командного мерча.</p>
-          <p>Используется как основа для сублимационной печати: держит яркое изображение, не мнётся, быстро сохнет и помогает отводить влагу при активной нагрузке.</p>
-          <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>135–140 г/м²</dd></div>
-            <div><dt>Состав</dt><dd>100% полиэстер</dd></div>
-            <div><dt>Печать</dt><dd>сублимация</dd></div>
-            <div><dt>Подходит для</dt><dd>трекинг, футболки, промо и мерч</dd></div>
-          </dl>
-          <ul class="feature-list">
-            <li>мягкая и приятная к телу</li>
-            <li>воздухопроницаемая</li>
-            <li>устойчива к сминанию</li>
-            <li>быстро сохнет и держит форму</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="fabric-detail" id="fabric-false-mesh">
-        <figure class="detail-photo"><img src="assets/fabrics/lozhnaya-setka.webp" alt="Фото ткани Ложная сетка" width="800" height="600" decoding="async" loading="lazy"></figure>
-        <div class="detail-copy">
-          <h3>Ложная сетка</h3>
-          <p>Ячеистая полиэфирная ткань с хорошей растяжимостью. Структура помогает воздуху проходить через полотно, а влаге — быстро испаряться во время интенсивного движения.</p>
-          <p>Материал используют для активной спортивной одежды, командной формы и тренировочных комплектов. Подходит для сублимационной печати.</p>
-          <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>135–140 г/м²</dd></div>
-            <div><dt>Состав</dt><dd>полиэстер</dd></div>
-            <div><dt>Печать</dt><dd>сублимация</dd></div>
-            <div><dt>Подходит для</dt><dd>активная форма, бег, тренировки</dd></div>
-          </dl>
-          <ul class="feature-list">
-            <li>выраженная ячеистая фактура</li>
-            <li>хорошо отводит влагу</li>
-            <li>мягкая и приятная в носке</li>
-            <li>стойкая к активному использованию</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="fabric-detail" id="fabric-prima">
-        <figure class="detail-photo"><img src="assets/fabrics/prima-microfiber.webp" alt="Фото ткани Прима микрофибра" width="376" height="376" decoding="async" loading="lazy"></figure>
-        <div class="detail-copy">
-          <h3>Прима микрофибра</h3>
-          <p>Полиэфирное трикотажное полотно интерлочного переплетения, сотканное из тонких микроволокон. Материал гладкий, мягкий, приятный на ощупь, хорошо тянется и не деформируется.</p>
-          <p>Подходит для повседневной и спортивной одежды, промофутболок, фанатской атрибутики и изделий, где важны мягкость, износостойкость и чистая поверхность под печать.</p>
-          <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>135–140 г/м²</dd></div>
-            <div><dt>Состав</dt><dd>100% полиэстер</dd></div>
-            <div><dt>Печать</dt><dd>сублимация</dd></div>
-            <div><dt>Подходит для</dt><dd>футболки, форма, промомерч</dd></div>
-          </dl>
-          <ul class="feature-list">
-            <li>впитывает влагу лучше обычных материалов</li>
-            <li>дышит даже при плотной структуре</li>
-            <li>почти не мнётся</li>
-            <li>быстро высыхает после стирки</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="fabric-detail" id="fabric-coolmax">
-        <figure class="detail-photo"><img src="assets/fabrics/coolmax.webp" alt="Фото ткани Coolmax" width="279" height="279" decoding="async" loading="lazy"></figure>
-        <div class="detail-copy">
-          <h3>Coolmax / Кулмакс стрейч</h3>
-          <p>Трикотажное полотно со структурой волокон, которая быстро забирает влагу с тела и переносит её наружу для испарения. По ощущениям близко к мягкому хлопку, но лучше держит форму и быстрее сохнет.</p>
-          <p>В составе есть лайкра, поэтому ткань хорошо тянется и комфортнее работает в движении. Это хороший вариант для футболок, беговой формы, трекинга и изделий для жаркой погоды, где важны влагоотведение, посадка и стабильность после стирок.</p>
-          <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>160 г/м²</dd></div>
-            <div><dt>Состав</dt><dd>95% Coolmax, 5% лайкра</dd></div>
-            <div><dt>Печать</dt><dd>сублимация</dd></div>
-            <div><dt>Подходит для</dt><dd>трекинг, бег, трейл, жара, футболки</dd></div>
-          </dl>
-          <ul class="feature-list">
-            <li>поддерживает температурный баланс кожи</li>
-            <li>быстро впитывает и выводит влагу</li>
-            <li>хорошо тянется за счёт лайкры</li>
-            <li>сохнет быстрее хлопка</li>
-            <li>мягкая, практичная и долговечная</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="fabric-detail" id="fabric-biflex">
-        <figure class="detail-photo"><img src="assets/fabrics/biflex.webp" alt="Фото ткани Бифлекс" width="361" height="361" decoding="async" loading="lazy"></figure>
-        <div class="detail-copy">
-          <h3>Бифлекс</h3>
-          <p>Материал, который может растягиваться в несколько раз больше обычного размера. Его удобно рассматривать для изделий, где ткань должна работать вместе с телом и не сковывать движение.</p>
-          <p>Подходит для танцев, фитнеса, облегающих элементов формы и задач, где важны высокая растяжимость, посадка и свобода движения.</p>
-          <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>уточняем под партию</dd></div>
-            <div><dt>Состав</dt><dd>эластичное трикотажное полотно</dd></div>
-            <div><dt>Печать</dt><dd>по задаче</dd></div>
-            <div><dt>Подходит для</dt><dd>танцы, фитнес, облегающая форма</dd></div>
-          </dl>
-          <ul class="feature-list">
-            <li>очень хорошо тянется</li>
-            <li>не сковывает движение</li>
-            <li>подходит для активной посадки</li>
-            <li>помогает держать форму изделия</li>
-          </ul>
-        </div>
-      </article>
-
       <article class="fabric-detail" id="fabric-elbrus">
         <figure class="detail-photo"><img src="assets/fabrics/elbrus.jpg" alt="Фото ткани Эльбрус" width="720" height="1280" decoding="async" loading="lazy"></figure>
         <div class="detail-copy">
@@ -416,8 +282,8 @@
           <dl class="detail-specs">
             <div><dt>Плотность</dt><dd>140 г/м²</dd></div>
             <div><dt>Состав</dt><dd>85% полиэстер, 15% спандекс</dd></div>
-            <div><dt>Печать</dt><dd>сублимация по задаче</dd></div>
-            <div><dt>Подходит для</dt><dd>бег, жара, активная форма</dd></div>
+            <div><dt>Печать</dt><dd>сублимация</dd></div>
+            <div><dt>Подходит</dt><dd>бег, треккинг, жара, активная форма</dd></div>
           </dl>
           <ul class="feature-list">
             <li>лёгкая и дышащая</li>
@@ -428,44 +294,67 @@
         </div>
       </article>
 
-      <article class="fabric-detail" id="fabric-jersey-mesh">
-        <figure class="detail-photo"><img src="assets/fabrics/jersey-setka.webp" alt="Фото ткани Джерси сетка" width="720" height="612" decoding="async" loading="lazy"></figure>
+
+      <article class="fabric-detail" id="fabric-spider">
+        <figure class="detail-photo"><img src="assets/fabrics/jersey-setka.webp" alt="Фото ткани Паук Спайдер" width="720" height="612" decoding="async" loading="lazy"></figure>
         <div class="detail-copy">
-          <h3>Джерси сетка</h3>
+          <h3>Спайдер</h3>
           <p>Сетчатая ткань, близкая по назначению к Эльбрусу, но отличающаяся плотностью и размером ячейки. Хорошо подходит для спортивных изделий, где нужна вентиляция и эластичность.</p>
-          <p>Её удобно выбирать, когда хочется сохранить дышащие свойства сетки, но получить другую фактуру и плотность полотна.</p>
+          <p>Её удобно выбирать, когда хочется сохранить дышащие свойства сетки, но получить более тонкую фактуру и меньшую плотность полотна.</p>
           <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>140–150 г/м²</dd></div>
+            <div><dt>Плотность</dt><dd>135 г/м²</dd></div>
             <div><dt>Состав</dt><dd>88% полиэстер, 12% спандекс</dd></div>
-            <div><dt>Печать</dt><dd>сублимация по задаче</dd></div>
-            <div><dt>Подходит для</dt><dd>форма, тренировки, активная носка</dd></div>
+            <div><dt>Печать</dt><dd>сублимация</dd></div>
+            <div><dt>Подходит</dt><dd>бег, тренировки, жара, активная носка</dd></div>
           </dl>
           <ul class="feature-list">
-            <li>дышит за счёт ячеистой структуры</li>
-            <li>тянется благодаря спандексу</li>
-            <li>подходит для спорта и движения</li>
-            <li>даёт другую фактуру по сравнению с Эльбрусом</li>
+            <li>лёгкая и дышащая</li>
+            <li>быстро сохнет</li>
+            <li>хорошо тянется</li>
+            <li>комфортна в интенсивном движении</li>
           </ul>
         </div>
       </article>
 
-      <article class="fabric-detail" id="fabric-interlock">
-        <figure class="detail-photo"><img src="assets/fabrics/interlock-supreme.jpg" alt="Фото ткани Интерлок суприм" width="720" height="1280" decoding="async" loading="lazy"></figure>
+      <article class="fabric-detail" id="fabric-nika">
+        <figure class="detail-photo"><img src="assets/fabrics/nika-premium.webp" alt="Фото ткани Ника премиум" width="800" height="600" decoding="async" loading="lazy"></figure>
         <div class="detail-copy">
-          <h3>Интерлок суприм</h3>
-          <p>Плотный, мягкий и эластичный трикотаж премиального качества с гладкой поверхностью с обеих сторон. Мягче и эластичнее обычного полиэстера, при этом сохраняет свойства натуральной основы.</p>
-          <p>Изнанка имеет сотовую текстуру, которая помогает поглощать влагу, поддерживать приятное ощущение в носке и делать ткань более «дышащей».</p>
+          <h3>Ника</h3>
+          <p>Полиэфирное трикотажное полотно с пористой несквозной структурой. Ткань средней растяжимости, мягкая, комфортная в носке и хорошо подходит для трекинга, футболок и командного мерча.</p>
+          <p>Используется как основа для сублимационной печати: держит яркое изображение, не мнётся, быстро сохнет и помогает отводить влагу при активной нагрузке.</p>
           <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>140–150 г/м²</dd></div>
-            <div><dt>Состав</dt><dd>57% хлопок, 43% полиэфирное волокно</dd></div>
-            <div><dt>Печать</dt><dd>сублимация по задаче</dd></div>
-            <div><dt>Подходит для</dt><dd>мерч, футболки, базовые изделия</dd></div>
+            <div><dt>Плотность</dt><dd>145 г/м²</dd></div>
+            <div><dt>Состав</dt><dd>100% полиэстер</dd></div>
+            <div><dt>Печать</dt><dd>сублимация</dd></div>
+            <div><dt>Подходит</dt><dd>треккинг, бег, от солнца, промо и мерч</dd></div>
           </dl>
           <ul class="feature-list">
-            <li>эластичность и формоустойчивость</li>
-            <li>натуральная основа</li>
-            <li>воздухопроницаемость</li>
-            <li>приятные тактильные ощущения</li>
+            <li>мягкая и приятная к телу</li>
+            <li>быстро сохнет</li>
+            <li>устойчива к сминанию</li>
+            <li>износостойкая</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="fabric-detail" id="fabric-coolmax">
+        <figure class="detail-photo"><img src="assets/fabrics/coolmax.webp" alt="Фото ткани Coolmax" width="279" height="279" decoding="async" loading="lazy"></figure>
+        <div class="detail-copy">
+          <h3>Кулмакс </h3>
+          <p>Трикотажное полотно со структурой волокон, которая быстро забирает влагу с тела и переносит её наружу для испарения. По ощущениям близко к мягкому хлопку, но лучше держит форму и быстрее сохнет.</p>
+          <p>В составе есть лайкра, поэтому ткань хорошо тянется и комфортнее работает в движении. Это хороший вариант для футболок, беговой формы, баффов и изделий для жаркой температуры, где важны влагоотведение, посадка и стабильность после стирок.</p>
+          <dl class="detail-specs">
+            <div><dt>Плотность</dt><dd>160 г/м²</dd></div>
+            <div><dt>Состав</dt><dd>95% Coolmax, 5% лайкра</dd></div>
+            <div><dt>Печать</dt><dd>сублимация</dd></div>
+            <div><dt>Подходит</dt><dd>бег, трейл, жара, комфорт</dd></div>
+          </dl>
+          <ul class="feature-list">
+            <li>поддерживает температурный баланс</li>
+            <li>быстро выводит влагу</li>
+            <li>хорошо тянется</li>
+            <li>сохнет быстрее хлопка</li>
+            <li>мягкая, практичная и долговечная</li>
           </ul>
         </div>
       </article>
@@ -473,14 +362,14 @@
       <article class="fabric-detail" id="fabric-jacquard">
         <figure class="detail-photo"><img src="assets/fabrics/jacquard-camo.jpg" alt="Фото ткани Жаккард Камо" width="720" height="1280" decoding="async" loading="lazy"></figure>
         <div class="detail-copy">
-          <h3>Жаккард Камо</h3>
+          <h3>Жаккард</h3>
           <p>Трикотажное матовое полотно с двухсторонним жаккардовым плетением и камуфляжной фактурой. Ячеистая структура помогает вентиляции и отведению влаги.</p>
           <p>3D-рисунок при печати изображения даёт ткани более оригинальный внешний вид. Подходит для профессиональной спортивной экипировки, командной формы и интенсивных нагрузок.</p>
           <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>140–150 г/м²</dd></div>
+            <div><dt>Плотность</dt><dd>140 г/м²</dd></div>
             <div><dt>Состав</dt><dd>92% полиэстер, 8% спандекс</dd></div>
             <div><dt>Печать</dt><dd>сублимация</dd></div>
-            <div><dt>Подходит для</dt><dd>командная форма, экипировка, интенсивные нагрузки</dd></div>
+            <div><dt>Подходит</dt><dd>командная форма, экипировка, интенсивные нагрузки</dd></div>
           </dl>
           <ul class="feature-list">
             <li>двухстороннее жаккардовое плетение</li>
@@ -491,23 +380,45 @@
         </div>
       </article>
 
-      <article class="fabric-detail" id="fabric-baklava">
-        <figure class="detail-photo"><img src="assets/fabrics/baklava.jpg" alt="Фото ткани Баклава" width="720" height="1280" decoding="async" loading="lazy"></figure>
+      <article class="fabric-detail" id="fabric-antiuv">
+        <figure class="detail-photo fabric-placeholder"><span>Сетка АнтиУФ</span></figure>
         <div class="detail-copy">
-          <h3>Баклава</h3>
-          <p>Полиэфирное трикотажное полотно несквозной ячеистой структуры, произведённое по технологии CoolPass. Отводит влагу от тела и помогает сохранять сухость во время движения.</p>
-          <p>Трикотаж плотный и прочный, хорошо растягивается в поперечном направлении. Применяется для баскетбольной, футбольной, хоккейной и другой спортивной формы, а также для повседневной одежды.</p>
+          <h3>Анти УФ</h3>
+          <p>Полиэфирное трикотажное полотно с пористой несквозной структурой. Дополнительная защита SPF позволяет шить комфортную и безопасную одежду для снорклинга и пляжных активностей.
+		  Ткань средней растяжимости, мягкая, комфортная в носке и хорошо подходит для трекинга, футболок и командного мерча.</p>
+          <p>Используется как основа для сублимационной печати: держит яркое изображение, быстро сохнет и защищает от солнца.</p>
           <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>140–150 г/м²</dd></div>
-            <div><dt>Состав</dt><dd>90% ПЭ, 10% спандекс</dd></div>
+            <div><dt>Плотность</dt><dd>160 г/м²</dd></div>
+            <div><dt>Состав</dt><dd>100% полиэстер</dd></div>
             <div><dt>Печать</dt><dd>сублимация</dd></div>
-            <div><dt>Подходит для</dt><dd>спортивная форма, тренировки, повседневная одежда</dd></div>
+            <div><dt>Подходит</dt><dd>защита от солнца, снорклинг, пляж</dd></div>
           </dl>
           <ul class="feature-list">
-            <li>плотная и прочная структура</li>
-            <li>отводит влагу от тела</li>
-            <li>пропускает воздух</li>
-            <li>хорошо растягивается поперёк</li>
+            <li>мягкая и приятная к телу</li>
+            <li>быстро сохнет</li>
+            <li>устойчива к сминанию</li>
+            <li>защита от УФ</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="fabric-detail" id="fabric-interlock">
+        <figure class="detail-photo"><img src="assets/fabrics/interlock-supreme.jpg" alt="Фото ткани Интерлок суприм" width="720" height="1280" decoding="async" loading="lazy"></figure>
+        <div class="detail-copy">
+          <h3>Интерлок</h3>
+          <p>Плотный, мягкий и эластичный трикотаж премиального качества с гладкой поверхностью с обеих сторон. Мягче и эластичнее обычного полиэстера, при этом сохраняет свойства натуральной основы.</p>
+          <p>Изнанка имеет сотовую текстуру, которая помогает поглощать влагу, поддерживать приятное ощущение в носке и делать ткань более «дышащей».</p>
+          <dl class="detail-specs">
+            <div><dt>Плотность</dt><dd>150 г/м²</dd></div>
+            <div><dt>Состав</dt><dd>85% dry touch, 15% эластан</dd></div>
+            <div><dt>Печать</dt><dd>сублимация</dd></div>
+            <div><dt>Подходит</dt><dd>мерч, футболки, форма</dd></div>
+          </dl>
+          <ul class="feature-list">
+            <li>эластичность и формоустойчивость</li>
+            <li>натуральная основа</li>
+            <li>яркость и красочные цвета</li>
+            <li>приятные тактильные ощущения</li>
           </ul>
         </div>
       </article>
@@ -517,41 +428,42 @@
         <div class="detail-copy">
           <h3>Флис</h3>
           <p>Мягкий на ощупь материал с хорошими теплоизоляционными свойствами. В ткани не накапливается влага, она быстро сохнет и остаётся сухой и тёплой даже при повышенной влажности.</p>
-          <p>Подходит для тёплых бафов и аксессуаров на прохладную погоду. Может быть основой для сублимационной печати по задаче.</p>
+          <p>Подходит для тёплых баффов, шапок и аксессуаров на прохладную погоду.</p>
           <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>уточняем под партию</dd></div>
-            <div><dt>Состав</dt><dd>полиэстер</dd></div>
-            <div><dt>Печать</dt><dd>сублимация по задаче</dd></div>
-            <div><dt>Подходит для</dt><dd>тёплые бафы, аксессуары, прохладная погода</dd></div>
+            <div><dt>Структура</dt><dd>двухсторонний мягкий ворс</dd></div>
+            <div><dt>Состав</dt><dd>100% полиэстер</dd></div>
+            <div><dt>Печать</dt><dd>сублимация</dd></div>
+            <div><dt>Подходит</dt><dd>тёплые баффы, прохладная погода, зима</dd></div>
           </dl>
           <ul class="feature-list">
             <li>хорошо сохраняет тепло</li>
-            <li>лёгкий и приятный к коже</li>
+            <li>мягкий и приятный к коже</li>
             <li>дышит и отводит влагу</li>
-            <li>неприхотлив в уходе</li>
+            <li>греет даже влажный</li>
           </ul>
         </div>
       </article>
 
       <article class="fabric-detail" id="fabric-kulirka">
-        <figure class="detail-photo fabric-placeholder" aria-hidden="true"><span>Кулирка</span></figure>
+          <figure class="detail-photo fabric-placeholder"><span>Кулирка</span></figure>
         <div class="detail-copy">
           <h3>Кулирка</h3>
           <p>Тонкий хлопковый трикотаж для лёгких футболок, повседневной одежды и мерча, который участники будут носить после поездки или события.</p>
           <p>Кулирку лучше рассматривать для спокойных базовых изделий, где важны мягкость и натуральное ощущение. Для спортивной формы с активной нагрузкой чаще выбираем полиэфирные ткани.</p>
           <dl class="detail-specs">
-            <div><dt>Плотность</dt><dd>уточняем под партию</dd></div>
-            <div><dt>Состав</dt><dd>хлопковый трикотаж</dd></div>
-            <div><dt>Печать</dt><dd>DTF, вышивка или шеврон</dd></div>
-            <div><dt>Подходит для</dt><dd>футболки, летний мерч, базовые изделия</dd></div>
+            <div><dt>Плотность</dt><dd>180 г/м² или 240 г/м²</dd></div>
+            <div><dt>Состав</dt><dd>92% хлопок, 8% эластан</dd></div>
+            <div><dt>Печать</dt><dd>ДТФ-печать, вышивка</dd></div>
+            <div><dt>Подходит</dt><dd>футболки, летний мерч, промо</dd></div>
           </dl>
           <ul class="feature-list">
             <li>мягкая и приятная к телу</li>
             <li>хороша для повседневного мерча</li>
             <li>подходит для простых футболок</li>
-            <li>не заменяет спортивные ткани для нагрузки</li>
+            <li>натуральный материал</li>
           </ul>
         </div>
       </article>
+
     </div>
   </section>

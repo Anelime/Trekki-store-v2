@@ -67,8 +67,8 @@ onBeforeUnmount(() => window.removeEventListener("trekki:quiz-contact", openCont
     <div class="wrap">
       <div class="builder-heading">
         <div><span class="eyebrow">Начнём с вашей задачи</span><h2 class="section-title display" id="builder-title">Ваша команда.<br><span>Ваша форма.</span></h2></div>
-        <p>Соберите основу заказа. Всё, в чём пока не уверены, обсудим в переписке.</p>
       </div>
+      <p class="builder-intro">Соберите основу заказа. Всё, в чём пока не уверены, обсудим в переписке.</p>
       <div class="order-builder" id="smart-brief">
         <div class="builder-main">
           <nav class="builder-tabs" aria-label="Этапы конструктора">
@@ -79,7 +79,7 @@ onBeforeUnmount(() => window.removeEventListener("trekki:quiz-contact", openCont
             <p class="builder-step-label">Шаг {{ step + 1 }} из {{ stages.length }}</p>
             <h3 ref="heading" tabindex="-1">{{ ['Где будете носить форму?', 'Что и сколько шьём?', 'Добавим детали?', 'Проверим ваш заказ', 'Отправьте заказ Виктору'][step] }}</h3>
             </div>
-            <div ref="contentPane" class="builder-content" role="region" aria-label="Параметры заказа" tabindex="0">
+            <div ref="contentPane" class="builder-content" :class="{ 'builder-content-contact': step === 4 }" role="region" aria-label="Параметры заказа" tabindex="0">
             <template v-if="step === 0">
               <p class="builder-description">От этого зависит ткань, крой и способ нанесения.</p>
               <div class="choice-grid scenario-choices" role="group" aria-label="Для какой задачи нужна форма">
@@ -106,7 +106,7 @@ onBeforeUnmount(() => window.removeEventListener("trekki:quiz-contact", openCont
               <dl v-if="selectionRows.length" class="final-order"><div v-for="row in selectionRows" :key="row.label"><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div></dl>
               <p v-else class="empty-order">Можно написать Виктору без готового заказа — начнём с вашей идеи.</p>
             </template>
-            <OrderMessage ref="messageControls" v-show="step === 4" embedded @edit="go(3)" @copied="copyNotice = 'Текст скопирован'" />
+            <OrderMessage ref="messageControls" v-show="step === 4" embedded @edit="go(3)" @copied="copyNotice = 'Текст скопирован'" @notice="copyNotice = $event" />
             </div>
             <div class="builder-footer">
               <p class="builder-feedback" role="status" aria-live="polite">{{ copyNotice }}</p>
