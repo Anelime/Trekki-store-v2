@@ -115,3 +115,41 @@
 @media(max-width:600px){.order-builder{height:calc(100svh - 104px);max-height:780px;border-radius:8px}.builder-main{grid-template-rows:80px minmax(0,1fr)}.builder-panel{grid-template-rows:120px minmax(0,1fr)104px;min-height:0;padding:0}.builder-panel-heading{padding:20px 18px 12px}.builder-panel-heading h3{font-size:24px}.builder-content{padding:0 10px 18px 18px}.builder-footer{padding:8px 18px 16px}.builder-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0;padding:0}.builder-navigation button,.builder-navigation .btn{min-width:0;max-width:none;height:48px;font-size:13px;padding:0 8px}.scenario-choices .choice{height:96px;min-height:96px}.product-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.product-choices .choice{height:58px;min-height:58px}.builder-tabs button{height:80px;min-height:0;padding:14px 0}.choice-check{width:12px;font-size:13px}}
 @media(max-height:500px){.order-builder{height:calc(100svh - 88px);min-height:0}.builder-main{grid-template-rows:52px minmax(0,1fr)}.builder-main .builder-tabs,.builder-tabs button{height:52px;padding-top:5px;padding-bottom:5px}.builder-panel{grid-template-rows:96px minmax(0,1fr)88px}.builder-panel-heading{height:96px;padding-top:10px;padding-bottom:8px}.builder-panel-heading h3{font-size:22px}.builder-footer{height:88px;padding-top:4px;padding-bottom:8px}.builder-feedback{height:18px;line-height:18px;margin-bottom:6px}.builder-navigation,.builder-navigation button,.builder-navigation .btn{height:44px}}
 @media(max-width:600px){.builder-intro{font-size:16px;margin-bottom:24px}.builder-heading{margin-bottom:18px}}
+
+/* A landscape phone has room for columns, but little vertical space. */
+@media(max-height:500px) and (min-width:600px){
+  html{scroll-padding-top:72px}
+  .order-builder{height:calc(100svh - 84px)}
+  .builder-main{grid-template-rows:40px minmax(0,1fr)}
+  .builder-main .builder-tabs,.builder-tabs button{height:40px;padding-top:4px;padding-bottom:4px}
+  .builder-tabs button{flex-direction:row;gap:6px}
+  .builder-panel{grid-template-rows:64px minmax(0,1fr)72px}
+  .builder-panel-heading{height:64px;padding:4px 24px}
+  .builder-step-label{font-size:12px;line-height:18px;margin-bottom:4px}
+  .builder-panel-heading h3{font-size:22px;line-height:26px}
+  .builder-content-contact{padding:0 24px 4px}
+  .builder-footer{height:72px;padding:4px 24px 8px}
+  .builder-feedback{height:16px;line-height:16px;margin-bottom:4px}
+  .builder-navigation,.builder-navigation button,.builder-navigation .btn{height:40px}
+}
+@media(max-height:500px) and (min-width:600px) and (max-width:1000px){
+  #header .nav-links,#header .nav-cta .btn{display:none}
+  #header .burger{display:flex}
+  #header .nav{height:40px;min-height:0}
+}
+@media(max-height:620px) and (max-width:599px){
+  html{scroll-padding-top:72px}
+  #header .nav{height:42px;min-height:0}
+  .order-builder{height:calc(100svh - 84px)}
+  .builder-main{grid-template-rows:64px minmax(0,1fr)}
+  .builder-main .builder-tabs,.builder-tabs button{height:64px}
+  .builder-tabs button{padding:8px 0;gap:6px}
+  .builder-panel{grid-template-rows:84px minmax(0,1fr)88px}
+  .builder-panel-heading{height:84px;padding:8px 14px}
+  .builder-step-label{font-size:12px;line-height:18px;margin-bottom:4px}
+  .builder-panel-heading h3{font-size:20px;line-height:24px}
+  .builder-content-contact{padding:0 14px 8px}
+  .builder-footer{height:88px;padding:4px 14px 8px}
+  .builder-feedback{height:18px;line-height:18px;margin-bottom:6px}
+  .builder-navigation,.builder-navigation button,.builder-navigation .btn{height:44px}
+}

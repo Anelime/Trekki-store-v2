@@ -16,8 +16,9 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
 .order-preview dd{margin:0;overflow-wrap:anywhere;font-weight:500}
 .edit-order{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .channel-label{font-size:16px;font-weight:600;margin-top:28px;margin-bottom:14px}
-.messenger-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.messenger{min-height:76px;background:var(--message-field);color:inherit;display:flex;align-items:center;gap:12px;border:1px solid var(--message-line);padding:15px 13px;border-radius:11px;text-align:left;transition:background .3s,border-color .3s;font:inherit;font-size:17px;cursor:pointer}
+.messenger-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.messenger{min-width:0;min-height:76px;background:var(--message-field);color:inherit;display:flex;align-items:center;gap:12px;border:1px solid var(--message-line);padding:15px 13px;border-radius:11px;text-align:left;transition:background .3s,border-color .3s;font:inherit;font-size:17px;cursor:pointer}
+.messenger>span{min-width:0;overflow-wrap:anywhere}
 .messenger:hover{border-color:var(--accent)}
 .messenger svg{width:24px;height:24px;flex:none}
 .messenger small{display:block;color:var(--message-muted);font-size:12px;line-height:1.4;margin-top:4px;font-weight:400}
@@ -58,3 +59,18 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
 .message-card-embedded .quiz-direct-contact{margin-top:10px;font-size:14px;line-height:20px}
 @media(max-width:600px){.message-card-embedded .message-draft{font-size:16px}.message-card-embedded .messenger{font-size:14px;padding:8px 5px;min-height:44px}.message-card-embedded .messenger svg{display:none}}
 @media(max-height:720px){.message-card-embedded .message-draft{height:64px;min-height:64px}.message-card-embedded .channel-label{display:none}.message-card-embedded .messenger-grid{margin-top:10px}.message-card-embedded .quiz-direct-contact{margin-top:8px}}
+@media(max-height:500px) and (min-width:600px){
+  .message-card-embedded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-items:start}
+  .message-card-embedded .message-draft-label{grid-column:1;grid-row:1;margin:0;font-size:13px;line-height:18px;gap:4px}
+  .message-card-embedded .message-draft{height:60px;min-height:60px;font-size:14px}
+  .message-card-embedded .edit-order{grid-column:1;grid-row:2;justify-self:start}
+  .message-card-embedded .messenger-grid{grid-column:2;grid-row:1;margin:0}
+  .message-card-embedded .messenger{min-height:40px;font-size:13px;padding:6px 2px;gap:0}
+  .message-card-embedded .messenger svg{display:none}
+  .message-card-embedded .quiz-direct-contact{grid-column:2;grid-row:2;margin:0;font-size:13px;line-height:20px;gap:8px 16px}
+}
+@media(max-height:380px) and (min-width:600px){.message-card-embedded .message-draft{height:44px;min-height:44px}}
+@media(max-height:620px) and (max-width:599px){
+  .message-card-embedded .messenger{min-height:44px;font-size:13px;padding:6px 2px}
+  .message-card-embedded .quiz-direct-contact{font-size:13px;gap:8px 12px}
+}
