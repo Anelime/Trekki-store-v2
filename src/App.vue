@@ -48,13 +48,13 @@ onMounted(async () => {
 <template>
   <a class="skip-link" href="#main">Пропустить к содержимому</a>
   <HomeHeader v-if="page.layout === 'home'" />
-  <PageHeader v-else />
+  <PageHeader v-else :contact-href="['privacy', 'consent'].includes(page.id) ? 'index.html#contact' : '#contact'" />
 
   <main id="main">
     <div ref="contentRoot" v-html="parts[0]"></div>
     <OrderBuilder v-if="page.id === 'home'" />
     <div v-if="parts[1]" ref="contentAfter" v-html="parts[1]"></div>
-    <ContactSection :config="page.contact" />
+    <ContactSection v-if="!['privacy', 'consent'].includes(page.id)" :config="page.contact" />
   </main>
 
   <SiteFooter />

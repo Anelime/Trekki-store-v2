@@ -7,9 +7,13 @@ import longsleevesContent from "../content/longsleeves.html?raw";
 import printingContent from "../content/printing.html?raw";
 import sizesContent from "../content/sizes.html?raw";
 import tshirtsContent from "../content/tshirts.html?raw";
+import privacyContent from "../content/privacy.html?raw";
+import consentContent from "../content/consent.html?raw";
 import type { PageConfig, PageId } from "../types";
 
 export const pages: Record<PageId, PageConfig> = {
+  privacy: { id: "privacy", layout: "page", content: privacyContent, contact: {} },
+  consent: { id: "consent", layout: "page", content: consentContent, contact: {} },
   home: {
     id: "home",
     layout: "home",

@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { asset } from "../utils/asset";
 
+withDefaults(defineProps<{ contactHref?: string }>(), { contactHref: "#contact" });
 const open = ref(false);
 const hidden = ref(false);
 const firstMenuLink = ref<HTMLAnchorElement | null>(null);
@@ -67,8 +68,8 @@ watch(open, (value) => {
         <a href="buffs.html">Бафы</a>
         <a href="fabrics.html">Ткани</a>
         <a href="printing.html">Принты</a>
-        <a href="#contact">Контакты</a>
-        <a class="nav-cta" href="#contact">Обсудить заказ</a>
+        <a :href="contactHref">Контакты</a>
+        <a class="nav-cta" :href="contactHref">Обсудить заказ</a>
       </nav>
       <button
         ref="burger"
@@ -92,7 +93,7 @@ watch(open, (value) => {
     <a href="fabrics.html" @click="setOpen(false)">Ткани</a>
     <a href="printing.html" @click="setOpen(false)">Принты</a>
     <a href="future-items.html" @click="setOpen(false)">Идеи</a>
-    <a href="#contact" @click="setOpen(false)">Обсудить заказ</a>
+    <a :href="contactHref" @click="setOpen(false)">Обсудить заказ</a>
     <a href="https://wa.me/79219526410" target="_blank" rel="noopener" @click="setOpen(false)">WhatsApp</a>
     <div class="mm-foot">
       <a href="https://t.me/vkspb" target="_blank" rel="noopener">Telegram @vkspb</a><br>

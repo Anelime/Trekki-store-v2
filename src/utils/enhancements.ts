@@ -21,6 +21,7 @@ const trapDialogFocus = (dialog: HTMLElement) => {
 const setupReveal = (root: ParentNode) => {
   const reveals = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
   if (!reveals.length) return;
+  document.documentElement.classList.add("has-reveal");
 
   if (!("IntersectionObserver" in window)) {
     reveals.forEach((element) => element.classList.add("in"));

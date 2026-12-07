@@ -24,7 +24,9 @@ export default defineConfig({
         fabrics: resolve(root, "fabrics.html"),
         printing: resolve(root, "printing.html"),
         sizes: resolve(root, "sizes.html"),
-        futureItems: resolve(root, "future-items.html")
+        futureItems: resolve(root, "future-items.html"),
+        privacy: resolve(root, "privacy.html"),
+        consent: resolve(root, "consent.html")
       }
     }
   }

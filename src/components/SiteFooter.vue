@@ -32,6 +32,7 @@
           </div>
         </div>
       </div>
+      <div class="foot-docs"><a href="privacy.html">Политика обработки данных</a><a href="consent.html">Согласие на обработку данных</a></div>
       <div class="foot-bot">
         <span>© 2026 Trekki Store.</span>
         <span>Спортивная форма · мерч · аксессуары</span>

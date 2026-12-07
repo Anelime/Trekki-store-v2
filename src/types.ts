@@ -1,4 +1,4 @@
-export type PageId = "home" | "longsleeves" | "hooded-longsleeves" | "tshirts" | "buffs" | "fabrics" | "printing" | "sizes" | "future-items";
+export type PageId = "home" | "longsleeves" | "hooded-longsleeves" | "tshirts" | "buffs" | "fabrics" | "printing" | "sizes" | "future-items" | "privacy" | "consent";
 export type LayoutKind = "home" | "page";
 export type ContactConfig = { product?: string; comment?: string };
 export type PageConfig = { id: PageId; layout: LayoutKind; content: string; contact: ContactConfig };

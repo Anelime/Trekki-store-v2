@@ -37,8 +37,9 @@ jobs:
 
       - name: Build dist
         run: bun run build
-        env:
-          VITE_METRIKA_ID: ${{ vars.VITE_METRIKA_ID }}
+
+      - name: Validate full HTML and local assets
+        run: python3 scripts/validate-static.py
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

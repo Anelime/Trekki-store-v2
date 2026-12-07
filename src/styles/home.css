@@ -463,3 +463,6 @@
   }
 
 }
+
+/* Keep full page content visible when scripts are unavailable. */
+html:not(.has-reveal) [data-reveal]{opacity:1;transform:none}
